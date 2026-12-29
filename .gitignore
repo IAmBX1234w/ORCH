@@ -200,3 +200,6 @@ UnityLogs/*
 wildfire-human-interface/*
 tests/*
 Data/*
+crew-algorithms/api_keys.txt
+**/api_keys.txt
+crew-algorithms/critic_audit/**/gen_logs/

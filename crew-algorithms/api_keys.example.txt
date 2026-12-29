@@ -1,0 +1,10 @@
+# Copy this file to api_keys.txt and put one NVIDIA API key per line.
+# Blank lines and lines starting with # are ignored. Paste only the key itself:
+# no spaces, no quotes, no "Bearer " prefix.
+#
+# Order matters: the first key is used until it gets rate limited (HTTP 429),
+# then the next one, and so on. A cooled-down key is reused once its wait ends.
+#
+# api_keys.txt is listed in .gitignore. Never commit it or paste it into a script.
+nvapi-REPLACE-WITH-YOUR-FIRST-KEY
+# nvapi-REPLACE-WITH-YOUR-SECOND-KEY

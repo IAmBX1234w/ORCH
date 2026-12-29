@@ -132,6 +132,32 @@ def _get_metric(cfg) -> str:
         prompt = """- Synchronized task decomposition where members must synchronously work through phases (vertical managers)"""
     return prompt
 
+# ---- Tracked critic modifications -------------------------------------------------
+# critic_version "original" leaves the critic prompt byte-for-byte unchanged.
+# Every other version appends text to the rule of thumb. The version is printed and stored in
+# the critique log so every result can be traced to the exact critic that produced it.
+CRITIC_VERSIONS = {
+    "original": "",
+    "rubric": "",   # ARCANE-style weighted rubric critic: see rubric_critic.py
+    "capability": (
+        "\n                - Capability fact: a helicopter carries at most 5 firefighters per trip and is the only "
+        "way to move them quickly. A subteam of one helicopter plus the firefighters it carries is therefore "
+        "a critical need for coordinated transport, and a manager of such a subteam is justified."
+    ),
+}
+
+
+def _critic_version(cfg) -> str:
+    version = getattr(getattr(cfg, "llms", None), "critic_version", "original") or "original"
+    if version not in CRITIC_VERSIONS:
+        raise ValueError(f"llms.critic_version must be one of {sorted(CRITIC_VERSIONS)}, got {version!r}")
+    return version
+
+
+def _critic_extra(cfg) -> str:
+    return CRITIC_VERSIONS[_critic_version(cfg)]
+
+
 def _get_manager_type(cfg) -> str:
     if cfg.envs.manager_type == "both":
         manager_type = '"full" or "horizontal"'
@@ -1054,6 +1080,7 @@ def critique_team_structure(
     """
     import json
     print("critic evaluating...")
+    print(f"[CRITIC] version={_critic_version(cfg)}")
 
     # First, validate agent counts
     def validate_agent_counts(structure, expected_counts):
@@ -1105,6 +1132,9 @@ def critique_team_structure(
 
     # Check agent counts first
     is_valid, error_msg = validate_agent_counts(structure, worker_counts)
+
+    if is_valid and _critic_version(cfg) == "rubric":
+        return _rubric_critique_entry(structure, worker_counts, mission_description, api_key, cfg, worker_summary_str)
 
     # Build critique prompt based on validation result
     if not is_valid:
@@ -1185,7 +1215,7 @@ def critique_team_structure(
             - Start with the simplest team possible with just the root manager
             - Then add subteams and complexity from there. 
             - Only make subteams when there is a critical need for: 
-                {_get_metric(cfg)}
+                {_get_metric(cfg)}{_critic_extra(cfg)}
     
         Return an overall consensus, a short explanation one sentence for the decision, and a single short suggestion for improvement.
     
@@ -1249,7 +1279,8 @@ def critique_team_structure(
         log_data = {
             'prompt': critique_prompt,
             'response': response.choices[0].message.content,
-            'system_message': system_message
+            'system_message': system_message,
+            'critic_version': _critic_version(cfg)
         }
 
         return critique, log_data
@@ -1268,6 +1299,72 @@ def critique_team_structure(
             'system_message': system_message if 'system_message' in locals() else "Error: system message not created"
         }
         return error_critique, error_log_data
+
+
+def _first_json_object(text: str) -> str:
+    """Pull the JSON object out of a reply that may be fenced or have text around it."""
+    text = text.strip()
+    for fence in ("```json", "```"):
+        if fence in text:
+            text = text.split(fence, 1)[1].split("```", 1)[0].strip()
+            break
+    start, end = text.find("{"), text.rfind("}")
+    return text[start:end + 1] if start != -1 and end > start else text
+
+
+def _rubric_critique_entry(structure, worker_counts, mission_description, api_key, cfg, worker_summary_str):
+    """critic_version="rubric": weighted-rubric critic (see rubric_critic.py)."""
+    from crew_algorithms.wildfire_alg.algorithms.ORCH.rubric_critic import (
+        DEFAULT_THRESHOLD, rubric_critique)
+
+    schemas = {
+        "rubric": {"type": "object", "properties": {"criteria": {"type": "array", "items": {
+            "type": "object", "properties": {"criterion": {"type": "string"}, "weight": {"type": "number"}},
+            "required": ["criterion", "weight"]}}}, "required": ["criteria"]},
+        "scores": {"type": "object", "properties": {"scores": {"type": "array", "items": {
+            "type": "object", "properties": {"index": {"type": "integer"}, "score": {"type": "number"},
+                                             "reason": {"type": "string"}},
+            "required": ["index", "score", "reason"]}}}, "required": ["scores"]},
+    }
+
+    def call_llm(system, user, schema_name):
+        client = OpenAI(api_key=api_key, base_url=_get_llm_url(cfg), timeout=3600)
+        try:
+            options = dict(temperature=0.0)
+            if _get_llm_model(cfg) != "gpt":
+                options["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
+            response = client.chat.completions.create(
+                model=_get_model_name(cfg, "high"),
+                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+                response_format={"type": "json_schema",
+                                 "json_schema": {"name": schema_name, "schema": schemas[schema_name]}},
+                **options)
+        finally:
+            client.close()
+        text = response.choices[0].message.content.split("</think>", 1)[-1].strip()
+        return _first_json_object(text)
+
+    capabilities = (
+        "- Firefighter: can cut trees (slow), pick up/drop off civilians, spray water to extinguish fires, refill water\n"
+        "- Bulldozer: can cut trees (fast), cannot interact with fire or civilians\n"
+        "- Drone: can scout/observe areas, cannot manipulate the environment\n"
+        "- Helicopter: can transport (up to 5) firefighters to different locations, can refill and deploy water on fire")
+    threshold = float(getattr(getattr(cfg, "llms", None), "rubric_threshold", DEFAULT_THRESHOLD))
+    try:
+        result = rubric_critique(structure, mission_description, worker_summary_str, capabilities,
+                                 _get_manager_description(cfg), call_llm, threshold)
+    except Exception as e:
+        print(f"[ERROR] Rubric critic failed: {e}")
+        # Unlike the original critic this does NOT default to approval: an unscored structure is not approved.
+        result = {"approved": False, "score": 0.0, "rubric": [], "scores": [], "prompt": "", "response": f"ERROR: {e}",
+                  "explanation": f"Rubric critic error: {e}", "suggestions": ""}
+    print(f"[CRITIC] rubric score={result['score']:.2f} threshold={threshold:.2f}")
+    critique = TeamStructureCritique(approved=result["approved"], explanation=result["explanation"],
+                                     suggestions=result["suggestions"])
+    log_data = {"prompt": result["prompt"], "response": result["response"], "system_message": "rubric critic",
+                "critic_version": "rubric", "score": result["score"], "rubric": result["rubric"],
+                "scores": result["scores"]}
+    return critique, log_data
 
 def generate_team_structure_with_llm(
     worker_counts: Dict[str, int],
@@ -1440,6 +1537,7 @@ def generate_team_structure_with_llm(
 
     structure = None
     all_attempts = []  # Track all attempts for logging
+    best_scored = None  # (score, structure): used by the rubric critic when no attempt reaches the threshold
 
     try:
         for attempt in range(max_attempts):
@@ -1553,6 +1651,12 @@ Respond with ONLY the corrected JSON object."""
                     'response': critique_log_data['response'],
                     'system_message': critique_log_data['system_message']
                 }
+                if 'score' in critique_log_data:
+                    all_attempts[-1]['critique']['score'] = critique_log_data['score']
+                    all_attempts[-1]['critique']['rubric'] = critique_log_data.get('rubric')
+                    all_attempts[-1]['critique']['scores'] = critique_log_data.get('scores')
+                    if best_scored is None or critique_log_data['score'] > best_scored[0]:
+                        best_scored = (critique_log_data['score'], structure)
 
                 if critique.approved:
                     print("[TEAM STRUCTURE] ✓ Critic approved the structure!")
@@ -1582,7 +1686,11 @@ Respond with ONLY the corrected JSON object."""
 
                         conversation.append({"role": "user", "content": feedback})
                     else:
-                        print(f"[TEAM STRUCTURE] Max attempts reached. Using last structure despite critic rejection.")
+                        if best_scored is not None:
+                            structure = best_scored[1]
+                            print(f"[TEAM STRUCTURE] Max attempts reached. Using the BEST-scoring structure (rubric score {best_scored[0]:.2f}) despite critic rejection.")
+                        else:
+                            print(f"[TEAM STRUCTURE] Max attempts reached. Using last structure despite critic rejection.")
             else:
                 # Critic disabled - accept the first generated structure
                 print("[TEAM STRUCTURE] Critic disabled - accepting generated structure")

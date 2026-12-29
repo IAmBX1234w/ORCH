@@ -1,0 +1,197 @@
+{
+  "flat (root + all workers)": {
+    "approved": 1,
+    "of": 1,
+    "trials": [
+      {
+        "approved": true,
+        "explanation": "Rubric score 1.00 (threshold 0.75).",
+        "score": 1.0,
+        "rubric": [
+          {
+            "criterion": "The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure sequential coordination during transport phases.",
+            "weight": 0.3
+          },
+          {
+            "criterion": "The hierarchy must not assign any Bulldozer or Drone agents as children of the transport manager since they are not required for the mission objective.",
+            "weight": 0.2
+          },
+          {
+            "criterion": "The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents responsible for transport.",
+            "weight": 0.2
+          },
+          {
+            "criterion": "The hierarchy must ensure all 10 firefighter agents are assigned to a manager capable of coordinating their movement to the deployment location.",
+            "weight": 0.2
+          },
+          {
+            "criterion": "The hierarchy must utilize the Helicopter's transport capacity to move firefighters in groups rather than individually where possible.",
+            "weight": 0.1
+          }
+        ],
+        "scores": [
+          {
+            "criterion": "The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure sequential coordination during transport phases.",
+            "weight": 0.3,
+            "score": 1.0,
+            "reason": "The Full Manager directly manages both the Helicopter and all 10 Firefighter agents."
+          },
+          {
+            "criterion": "The hierarchy must not assign any Bulldozer or Drone agents as children of the transport manager since they are not required for the mission objective.",
+            "weight": 0.2,
+            "score": 1.0,
+            "reason": "No Bulldozer or Drone agents are present in the hierarchy."
+          },
+          {
+            "criterion": "The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents responsible for transport.",
+            "weight": 0.2,
+            "score": 1.0,
+            "reason": "The agents are direct children of the root manager with no intermediate layers."
+          },
+          {
+            "criterion": "The hierarchy must ensure all 10 firefighter agents are assigned to a manager capable of coordinating their movement to the deployment location.",
+            "weight": 0.2,
+            "score": 1.0,
+            "reason": "All 10 firefighter agents are assigned to the Full Manager."
+          },
+          {
+            "criterion": "The hierarchy must utilize the Helicopter's transport capacity to move firefighters in groups rather than individually where possible.",
+            "weight": 0.1,
+            "score": 1.0,
+            "reason": "The Helicopter is included as a direct child to facilitate group transport."
+          }
+        ]
+      }
+    ]
+  },
+  "one team (root > Transport team)": {
+    "approved": 1,
+    "of": 1,
+    "trials": [
+      {
+        "approved": true,
+        "explanation": "Rubric score 0.80 (threshold 0.75). [0.0] The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents responsible for transport. - An unnecessary intermediate Transport Team layer exists between the root manager and the transport agents.",
+        "score": 0.8,
+        "rubric": [
+          {
+            "criterion": "The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure sequential coordination during transport phases.",
+            "weight": 0.3
+          },
+          {
+            "criterion": "The hierarchy must not assign any Bulldozer or Drone agents as children of the transport manager since they are not required for the mission objective.",
+            "weight": 0.2
+          },
+          {
+            "criterion": "The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents responsible for transport.",
+            "weight": 0.2
+          },
+          {
+            "criterion": "The hierarchy must ensure all 10 firefighter agents are assigned to a manager capable of coordinating their movement to the deployment location.",
+            "weight": 0.2
+          },
+          {
+            "criterion": "The hierarchy must utilize the Helicopter's transport capacity to move firefighters in groups rather than individually where possible.",
+            "weight": 0.1
+          }
+        ],
+        "scores": [
+          {
+            "criterion": "The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure sequential coordination during transport phases.",
+            "weight": 0.3,
+            "score": 1.0,
+            "reason": "The Transport Team manager is a Full Manager whose direct children are the Helicopter and all 10 Firefighter agents."
+          },
+          {
+            "criterion": "The hierarchy must not assign any Bulldozer or Drone agents as children of the transport manager since they are not required for the mission objective.",
+            "weight": 0.2,
+            "score": 1.0,
+            "reason": "No Bulldozer or Drone agents are present in the hierarchy."
+          },
+          {
+            "criterion": "The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents responsible for transport.",
+            "weight": 0.2,
+            "score": 0.0,
+            "reason": "An unnecessary intermediate Transport Team layer exists between the root manager and the transport agents."
+          },
+          {
+            "criterion": "The hierarchy must ensure all 10 firefighter agents are assigned to a manager capable of coordinating their movement to the deployment location.",
+            "weight": 0.2,
+            "score": 1.0,
+            "reason": "All 10 firefighter agents are assigned to the Transport Team manager."
+          },
+          {
+            "criterion": "The hierarchy must utilize the Helicopter's transport capacity to move firefighters in groups rather than individually where possible.",
+            "weight": 0.1,
+            "score": 1.0,
+            "reason": "The Helicopter is included as a direct child of the manager coordinating the firefighters."
+          }
+        ]
+      }
+    ]
+  },
+  "two teams (heli+half | half)": {
+    "approved": 0,
+    "of": 1,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "Rubric score 0.50 (threshold 0.75). [0.0] The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure sequential coordination during transport phases. - The root manager's direct children are two sub-managers rather than the helicopter and all firefighter agents. [0.0] The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents responsible for transport. - Intermediate manager layers exist between the root manager and the transport agents.",
+        "score": 0.5,
+        "rubric": [
+          {
+            "criterion": "The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure sequential coordination during transport phases.",
+            "weight": 0.3
+          },
+          {
+            "criterion": "The hierarchy must not assign any Bulldozer or Drone agents as children of the transport manager since they are not required for the mission objective.",
+            "weight": 0.2
+          },
+          {
+            "criterion": "The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents responsible for transport.",
+            "weight": 0.2
+          },
+          {
+            "criterion": "The hierarchy must ensure all 10 firefighter agents are assigned to a manager capable of coordinating their movement to the deployment location.",
+            "weight": 0.2
+          },
+          {
+            "criterion": "The hierarchy must utilize the Helicopter's transport capacity to move firefighters in groups rather than individually where possible.",
+            "weight": 0.1
+          }
+        ],
+        "scores": [
+          {
+            "criterion": "The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure sequential coordination during transport phases.",
+            "weight": 0.3,
+            "score": 0.0,
+            "reason": "The root manager's direct children are two sub-managers rather than the helicopter and all firefighter agents."
+          },
+          {
+            "criterion": "The hierarchy must not assign any Bulldozer or Drone agents as children of the transport manager since they are not required for the mission objective.",
+            "weight": 0.2,
+            "score": 1.0,
+            "reason": "The hierarchy contains only helicopter and firefighter agents, with no bulldozers or drones."
+          },
+          {
+            "criterion": "The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents responsible for transport.",
+            "weight": 0.2,
+            "score": 0.0,
+            "reason": "Intermediate manager layers exist between the root manager and the transport agents."
+          },
+          {
+            "criterion": "The hierarchy must ensure all 10 firefighter agents are assigned to a manager capable of coordinating their movement to the deployment location.",
+            "weight": 0.2,
+            "score": 1.0,
+            "reason": "All 10 firefighter agents are assigned to managers capable of coordinating their movement."
+          },
+          {
+            "criterion": "The hierarchy must utilize the Helicopter's transport capacity to move firefighters in groups rather than individually where possible.",
+            "weight": 0.1,
+            "score": 1.0,
+            "reason": "The helicopter is assigned to a team with firefighters, enabling group transport."
+          }
+        ]
+      }
+    ]
+  }
+}

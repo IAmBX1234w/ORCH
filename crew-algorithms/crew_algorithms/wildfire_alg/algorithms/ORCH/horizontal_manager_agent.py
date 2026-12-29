@@ -37,6 +37,8 @@ class HorizontalManagerAgent(Agent):
         """
         Async status phase without phase logic - only tracks mission progress
         """
+        if getattr(self, "retired", False):
+            return  # merged into another team by the restructurer
         print(f"AGENT_{self.id}: Horizontal Manager Async Status Phase")
         emit_event(
             self._lobby_id,
@@ -223,6 +225,11 @@ class HorizontalManagerAgent(Agent):
         # Step 2: Generate team status with task decisions (no phase logic)
         # Create aligned subteam status and task information
         subteam_alignment = []
+
+        from crew_algorithms.wildfire_alg.algorithms.ORCH.restructure import current_alerts
+        for _alert in current_alerts(self, getattr(self, "time", 0)):
+            subteam_alignment.append(f"ALERT: {_alert}")
+            subteam_alignment.append("")
 
         # Alert for destroyed agents
         destroyed_agents = [a for a in self.children if not getattr(a, 'alive', True)]
@@ -511,6 +518,9 @@ class HorizontalManagerAgent(Agent):
         """
         Async action phase with horizontal task distribution only (no phases)
         """
+        if getattr(self, "retired", False):
+            self._did_replan = False
+            return  # merged into another team by the restructurer
         self._did_replan = False
         print(f"AGENT_{self.id}: Horizontal Manager Async Action Phase")
 

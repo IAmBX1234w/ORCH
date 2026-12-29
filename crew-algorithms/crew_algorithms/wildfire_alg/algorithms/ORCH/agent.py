@@ -345,6 +345,8 @@ class Agent:
         """
         Async version of status phase with internal sequential steps, external parallelism
         """
+        if getattr(self, "retired", False):
+            return  # merged into another team by the restructurer
         print(f"AGENT_{self.id}: Async Status Phase")
         emit_event(
             self._lobby_id,
@@ -539,6 +541,11 @@ class Agent:
         # Step 2: Generate team status with phase decisions (sequential within agent, depends on step 1)
         # Create aligned subteam status and task information
         subteam_alignment = []
+
+        from crew_algorithms.wildfire_alg.algorithms.ORCH.restructure import current_alerts
+        for _alert in current_alerts(self, getattr(self, "time", 0)):
+            subteam_alignment.append(f"ALERT: {_alert}")
+            subteam_alignment.append("")
 
         # Alert for destroyed agents
         destroyed_agents = [a for a in self.children if not getattr(a, 'alive', True)]
@@ -943,6 +950,9 @@ class Agent:
         If new feedback arrived during the action handler, restores children state
         and re-runs status + action with the new feedback incorporated.
         """
+        if getattr(self, "retired", False):
+            self._did_replan = False
+            return  # merged into another team by the restructurer
         self._did_replan = False
         print(f"AGENT_{self.id}: Async Action Phase, Status: {self.status}")
         emit_event(

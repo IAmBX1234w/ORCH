@@ -189,6 +189,11 @@ def create_level_presets():
         'water': True,
     }
     
+    # First 60 steps of Scale_Level_Complex only (same world, same seeds). The full 199-step runs cost
+    # ~17k LLM calls; the first 60 steps cost ~7k and the 5 existing preset runs can be truncated to match.
+    presets['Scale_Level_Complex_Short'] = dict(
+        presets['Scale_Level_Complex'], name='Scale Level: Complex (first 60 steps)', max_steps=60)
+
     presets['Scale_Level_Simple'] = {
         'name': 'Scale Level: Simple',
         'description': 'Large map with many trees and firefighters, simple scenario.',
@@ -288,6 +293,37 @@ def create_level_presets():
         'scheduled_events': [
             {"timestep": 4, "action": "destroy_agent", "x": 11, "y": 0,
              "announcement": "Helicopter down! AGENT_11 is out of commission."},
+        ],
+    }
+
+    # Harder variant: the helicopter is lost at t=1, before any pickup, so its whole team
+    # is stranded from the start (used to test run-time restructuring).
+    presets['Transport_Helicopter_Down_Early'] = {
+        'name': 'Transport: Helicopter Down (early)',
+        'description': 'A helicopter is lost at the very start; its team has no way to move',
+        'max_steps': 35,
+        'game_type': 2, 'map_size': 250,
+        'starting_firefighter_agents': 10, 'starting_helicopter_agents': 2, 'known': True,
+        'scheduled_events': [
+            {"timestep": 1, "action": "destroy_agent", "x": 11, "y": 0,
+             "announcement": "Helicopter down! AGENT_11 is out of commission."},
+        ],
+    }
+
+    # Multi-loss variant with four transport teams (ids: firefighters 1-20, helicopters 21-24).
+    # Two helicopters go down early (teams A and B stranded). The best fix is to SPLIT the stranded
+    # firefighters across both surviving helicopters; dumping them all on one donor is much slower.
+    presets['Transport_Helicopter_Down_Multi'] = {
+        'name': 'Transport: Two Helicopters Down (four teams)',
+        'description': 'Two of four helicopters are lost early; stranded teams must be redistributed',
+        'max_steps': 40,
+        'game_type': 2, 'map_size': 250,
+        'starting_firefighter_agents': 20, 'starting_helicopter_agents': 4, 'known': True,
+        'scheduled_events': [
+            {"timestep": 1, "action": "destroy_agent", "x": 21, "y": 0,
+             "announcement": "Helicopter down! AGENT_21 is out of commission."},
+            {"timestep": 3, "action": "destroy_agent", "x": 22, "y": 0,
+             "announcement": "Helicopter down! AGENT_22 is out of commission."},
         ],
     }
 

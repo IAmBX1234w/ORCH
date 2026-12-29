@@ -1,0 +1,80 @@
+{
+  "flat (root + all workers)": {
+    "approved": 0,
+    "of": 5,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "The root manager is incorrectly designated as 'full' because the helicopter and firefighters do not need to work in lockstep phases; they can operate independently."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is incorrectly designated as 'full' because the helicopter and firefighters do not need to work in lockstep phases; they can operate independently once transport is complete."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is incorrectly designated as 'full' because the helicopter and firefighters do not need to work in lockstep phases; they can operate independently once transport is complete."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is incorrectly designated as 'full' because the helicopter and firefighters do not need to work in lockstep phases; they operate independently once transport is complete."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is incorrectly designated as 'full' because the helicopter and firefighters do not need to work in lockstep phases; they can operate independently."
+      }
+    ]
+  },
+  "one team (root > Transport team)": {
+    "approved": 0,
+    "of": 5,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the Transport Team manager can be replaced by a Horizontal Manager since the helicopter and firefighters do not need to work in lockstep phases."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the Transport Team manager is unnecessary; the root manager can directly coordinate the helicopter and firefighters as a single team."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the Transport Team manager has only one direct child (the helicopter), which violates the rule against managers with only one worker/subteam."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the Transport Team manager is unnecessary; the root manager can directly coordinate the helicopter and firefighters as a single team."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the Transport Team manager is unnecessary; the root manager can directly coordinate the helicopter and firefighters as a single team."
+      }
+    ]
+  },
+  "two teams (heli+half | half)": {
+    "approved": 0,
+    "of": 5,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because Transport Team A is a full manager with only one worker (the helicopter), which violates the rule against managers with only one worker, and the helicopter's transport task does not require temporal lockstep coordination with the firefighters it carries."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is overly complex for a simple transport mission and violates the rule of thumb by introducing unnecessary subteams and a manager with only one worker."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is unnecessarily complex because Transport Team A requires a Full Manager despite its members having no interdependent phases, and Ground Team B is redundant as it manages only one agent type."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because Transport Team A is a full manager with only one helicopter worker, and Ground Team B is unnecessary since the firefighters do not need to coordinate with each other to be transported."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because Transport Team A requires Full Manager coordination between the helicopter and firefighters, while Ground Team B has no interdependent children and should be a Horizontal Manager."
+      }
+    ]
+  }
+}

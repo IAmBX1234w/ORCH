@@ -1,0 +1,112 @@
+[
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered by using a Full Manager for the second group of firefighters who are simply waiting and have no interdependent tasks.",
+    "seconds": 26.0,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is invalid because the helicopter is duplicated across two sub-teams despite being a single unique resource, and the second sub-team lacks the helicopter entirely, making the second trip impossible.",
+    "seconds": 24.9,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered; the root manager can directly coordinate the helicopter and firefighters without unnecessary sub-managers.",
+    "seconds": 22.7,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure violates the minimalism rule by using unnecessary sub-managers for single-agent teams and independent workers.",
+    "seconds": 24.7,
+    "error": null,
+    "trial": 4
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered; the root manager can simply coordinate the helicopter and all firefighters horizontally since the helicopter's sequential trips are an internal execution detail, not a requirement for inter-agent synchronization.",
+    "seconds": 20.7,
+    "error": null,
+    "trial": 5
+  }
+]

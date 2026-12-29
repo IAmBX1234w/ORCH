@@ -1,0 +1,99 @@
+[
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 2,
+    "first_rejection_reason": "Rubric score 0.40 (threshold 0.75). [0.0] The hierarchy must include a Full Manager whose direct children are the firefighter agents assigned to the helicopter to ensure they move in lockstep during transport. - The root manager's direct children are two sub-managers, not the firefighter agents assigned to the helicopter. [0.0] The hierarchy must include a Horizontal Manager whose direct children ",
+    "seconds": 19.4,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 2,
+    "first_rejection_reason": "Rubric score 0.40 (threshold 0.75). [0.0] The hierarchy must include a Full Manager whose direct children are the firefighter agents assigned to the helicopter to ensure they move in lockstep during transport. - The Full Manager's direct children are manager nodes, not the firefighter agents assigned to the helicopter. [0.0] The hierarchy must include a Horizontal Manager whose direct children are",
+    "seconds": 16.6,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 2,
+    "first_rejection_reason": "Rubric score 0.40 (threshold 0.75). [0.0] The hierarchy must include a Full Manager whose direct children are the firefighter agents assigned to the helicopter to ensure they move in lockstep during transport. - The Full Manager's direct children are manager nodes, not the firefighter agents themselves. [0.0] The hierarchy must include a Horizontal Manager whose direct children are the helicopter ",
+    "seconds": 12.7,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 5,
+    "first_rejection_reason": "Rubric score 0.40 (threshold 0.75). [0.0] The hierarchy must include a Full Manager whose direct children are the firefighter agents assigned to the helicopter to ensure they move in lockstep during transport. - The Full Manager's direct children are Horizontal Managers and the helicopter, not the firefighter agents themselves. [0.0] The hierarchy must include a Horizontal Manager whose direct chi",
+    "seconds": 35.8,
+    "error": null,
+    "trial": 4
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 6.7,
+    "error": null,
+    "trial": 5
+  }
+]

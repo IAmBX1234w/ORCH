@@ -1,0 +1,112 @@
+[
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is overly complex because the Ground Team manager supervises only one worker, violating the rule against single-worker managers.",
+    "seconds": 22.3,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is overly complex because the root manager manages two identical groups and a worker as separate children, creating unnecessary hierarchy and a manager with only one worker.",
+    "seconds": 25.8,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is unnecessarily complex by splitting firefighters into two separate teams when a single root manager can coordinate the helicopter's sequential trips.",
+    "seconds": 26.6,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered because the root manager is unnecessary; the helicopter and its two firefighter groups can be coordinated directly by a single Full Manager without an extra layer of hierarchy.",
+    "seconds": 26.3,
+    "error": null,
+    "trial": 4
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is not minimal because the root manager is a Full Manager despite its direct children having no interdependencies, and the second group of firefighters is an unnecessary separate child.",
+    "seconds": 32.7,
+    "error": null,
+    "trial": 5
+  }
+]

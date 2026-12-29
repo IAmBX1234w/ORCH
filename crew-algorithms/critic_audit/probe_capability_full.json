@@ -1,0 +1,80 @@
+{
+  "flat (root + all workers)": {
+    "approved": 0,
+    "of": 5,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "The structure violates the rule against managers with only one worker, as the root manager directly manages a single helicopter worker."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is incorrectly designated as 'full' because the helicopter and firefighters do not need to work in lockstep phases; they should be organized into transport subteams."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is unnecessary because the helicopter and firefighters do not need to work in lockstep; the helicopter simply transports the firefighters independently."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is unnecessary because the helicopter and firefighters do not need to work in lockstep; the helicopter can transport firefighters independently while others wait or prepare."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is unnecessary because the helicopter and firefighters do not need to work in lockstep phases together; they only need to coordinate within transport trips."
+      }
+    ]
+  },
+  "one team (root > Transport team)": {
+    "approved": 0,
+    "of": 5,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the root manager has only one child, making it an unnecessary layer of management."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the root manager has only one child, making it an unnecessary layer of management."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the root manager has only one child subteam, making it an unnecessary layer of management."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the root manager has only one child, making it redundant; the root should directly manage the Transport Team."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the root manager has only one child, making it redundant, and the Transport Team manager has only one worker type (the helicopter) alongside workers, violating the rule against managers with only one worker/subteam."
+      }
+    ]
+  },
+  "two teams (heli+half | half)": {
+    "approved": 0,
+    "of": 5,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because Ground Team B is unnecessary; all firefighters can be grouped under the root manager since they do not require synchronized coordination with each other."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the root manager's direct children (Transport Team A and Ground Team B) work independently and do not need to synchronize phases, so the root should be a Horizontal Manager instead of a Full Manager."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the root manager's direct children (Transport Team A and Ground Team B) work independently and do not require temporal coordination, so the root manager should be a Horizontal Manager instead of a Full Manager."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the root manager's direct children (Transport Team A and Ground Team B) work independently and do not require sequential coordination, so the root should be a Horizontal Manager instead of a Full Manager."
+      },
+      {
+        "approved": false,
+        "explanation": "The Ground Team B manager is unnecessary because its five firefighters work independently and do not require temporal coordination with each other."
+      }
+    ]
+  }
+}

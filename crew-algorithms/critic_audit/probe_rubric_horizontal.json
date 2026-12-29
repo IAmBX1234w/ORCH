@@ -1,0 +1,95 @@
+{
+  "flat (root + all workers)": {
+    "approved": 5,
+    "of": 5,
+    "trials": [
+      {
+        "approved": true,
+        "explanation": "Rubric score 0.90 (threshold 0.75). [0.0] The hierarchy must not use a Horizontal Manager for the transport phase, as the firefighters and helicopter require lockstep coordination. - The hierarchy uses a Horizontal Manager, which is prohibited for this transport phase.",
+        "score": 0.9
+      },
+      {
+        "approved": true,
+        "explanation": "Rubric score 0.90 (threshold 0.75). [0.0] The hierarchy must not use a Horizontal Manager for the transport phase, as the firefighters and helicopter require lockstep coordination. - The root manager is explicitly defined as a horizontal manager, which is prohibited for this phase.",
+        "score": 0.9
+      },
+      {
+        "approved": true,
+        "explanation": "Rubric score 0.90 (threshold 0.75). [0.0] The hierarchy must not use a Horizontal Manager for the transport phase, as the firefighters and helicopter require lockstep coordination. - The hierarchy uses a Horizontal Manager, which is prohibited for this transport phase.",
+        "score": 0.9
+      },
+      {
+        "approved": true,
+        "explanation": "Rubric score 0.90 (threshold 0.75). [0.0] The hierarchy must not use a Horizontal Manager for the transport phase, as the firefighters and helicopter require lockstep coordination. - The hierarchy uses a Horizontal Manager for the root, which the rubric explicitly prohibits for the transport phase.",
+        "score": 0.9
+      },
+      {
+        "approved": true,
+        "explanation": "Rubric score 0.90 (threshold 0.75). [0.0] The hierarchy must not use a Horizontal Manager for the transport phase, as the firefighters and helicopter require lockstep coordination. - The root manager is explicitly defined as a Horizontal Manager.",
+        "score": 0.9
+      }
+    ]
+  },
+  "one team (root > Transport team)": {
+    "approved": 1,
+    "of": 5,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "Rubric score 0.40 (threshold 0.75). [0.0] The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure synchronized transport to the deployment location. - The hierarchy uses an intermediate Transport Team manager instead of having the root manager directly control the helicopter and firefighters. [0.0] The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents performing the transport. - An unnecessary intermediate Transport Team layer exists between the root manager and the agents.",
+        "score": 0.4
+      },
+      {
+        "approved": false,
+        "explanation": "Rubric score 0.40 (threshold 0.75). [0.0] The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure synchronized transport to the deployment location. - The root manager's direct child is a Transport Team manager rather than the Helicopter and Firefighter agents themselves. [0.0] The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents performing the transport. - An unnecessary intermediate Transport Team manager layer exists between the root manager and the agents.",
+        "score": 0.4
+      },
+      {
+        "approved": false,
+        "explanation": "Rubric score 0.40 (threshold 0.75). [0.0] The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure synchronized transport to the deployment location. - The hierarchy uses a Transport Team manager as an intermediary rather than having the root manager directly control the helicopter and firefighters. [0.0] The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents performing the transport. - An unnecessary intermediate Transport Team manager layer exists between the root manager and the transport agents.",
+        "score": 0.4
+      },
+      {
+        "approved": false,
+        "explanation": "Rubric score 0.70 (threshold 0.75). [0.0] The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents performing the transport. - An unnecessary intermediate Transport Team manager exists between the root manager and the agents. [0.0] The hierarchy must not use a Horizontal Manager for the transport phase, as the firefighters and helicopter require lockstep coordination. - The Transport Team manager is configured as a Horizontal Manager.",
+        "score": 0.7
+      },
+      {
+        "approved": true,
+        "explanation": "Rubric score 0.90 (threshold 0.75). [0.0] The hierarchy must not use a Horizontal Manager for the transport phase, as the firefighters and helicopter require lockstep coordination. - The Transport Team is configured as a horizontal manager, which the rubric prohibits for this phase.",
+        "score": 0.9
+      }
+    ]
+  },
+  "two teams (heli+half | half)": {
+    "approved": 0,
+    "of": 5,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "Rubric score 0.20 (threshold 0.75). [0.0] The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure synchronized transport to the deployment location. - The hierarchy splits agents into two separate teams rather than placing the helicopter and all firefighters under a single full manager. [0.0] The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents performing the transport. - Intermediate manager layers exist between the root manager and the transport agents.",
+        "score": 0.2
+      },
+      {
+        "approved": false,
+        "explanation": "Rubric score 0.20 (threshold 0.75). [0.0] The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure synchronized transport to the deployment location. - The root manager's direct children are Transport Team A and Ground Team B, not the Helicopter and all Firefighter agents. [0.0] The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents performing the transport. - The hierarchy introduces intermediate manager layers (Transport Team A and Ground Team B) between the root manager and the agents.",
+        "score": 0.2
+      },
+      {
+        "approved": false,
+        "explanation": "Rubric score 0.20 (threshold 0.75). [0.0] The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure synchronized transport to the deployment location. - The root manager's direct children are Transport Team A and Ground Team B, not the Helicopter and all Firefighter agents. [0.0] The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents performing the transport. - The hierarchy introduces intermediate manager layers (Transport Team A and Ground Team B) between the root manager and the agents.",
+        "score": 0.2
+      },
+      {
+        "approved": false,
+        "explanation": "Rubric score 0.20 (threshold 0.75). [0.0] The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure synchronized transport to the deployment location. - The root manager's direct children are Transport Team A and Ground Team B, not the Helicopter and all Firefighter agents. [0.0] The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents performing the transport. - Intermediate manager layers (Transport Team A and Ground Team B) exist between the root manager and the agents.",
+        "score": 0.2
+      },
+      {
+        "approved": false,
+        "explanation": "Rubric score 0.20 (threshold 0.75). [0.0] The hierarchy must include a Full Manager whose direct children are the Helicopter and all Firefighter agents to ensure synchronized transport to the deployment location. - The root manager's direct children are Transport Team A and Ground Team B managers, not the Helicopter and all Firefighter agents. [0.0] The hierarchy must not introduce unnecessary intermediate layers between the root manager and the agents performing the transport. - Intermediate manager layers (Transport Team A and Ground Team B) exist between the root manager and the agents.",
+        "score": 0.2
+      }
+    ]
+  }
+}

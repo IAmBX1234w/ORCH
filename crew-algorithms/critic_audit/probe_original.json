@@ -1,0 +1,80 @@
+{
+  "flat (root + all workers)": {
+    "approved": 0,
+    "of": 5,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "The structure uses a horizontal manager for agents that require temporal coordination for transport, and it violates the rule against managers with only one worker by isolating the single helicopter."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager uses horizontal coordination despite the mission requiring sequential transport phases where firefighters must wait for the helicopter, and it violates the rule against managers with only one worker."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is horizontal, but transporting firefighters requires temporal coordination between the helicopter and firefighters, necessitating a Full Manager."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is horizontal, but transporting firefighters requires sequential coordination between the helicopter and firefighters, which necessitates a Full Manager."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is horizontal, but transporting firefighters requires temporal synchronization between the helicopter and firefighters, necessitating a Full Manager."
+      }
+    ]
+  },
+  "one team (root > Transport team)": {
+    "approved": 0,
+    "of": 5,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "The structure uses a horizontal manager for transport, which requires sequential coordination, and includes an unnecessary root manager layer."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure uses a horizontal manager for transport, which requires sequential coordination, and includes an unnecessary root manager layer."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure uses a Horizontal Manager for transport, which is incorrect because transporting agents requires sequential coordination (loading, flying, unloading), and it unnecessarily nests a single Transport Team under a root manager."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure uses a horizontal manager for transport, which requires sequential coordination, and includes an unnecessary root manager layer."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure uses a horizontal manager for transport, which requires sequential coordination, and includes an unnecessary root manager layer."
+      }
+    ]
+  },
+  "two teams (heli+half | half)": {
+    "approved": 0,
+    "of": 5,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "The structure is overly complex for a simple transport mission and incorrectly uses horizontal managers for a task requiring synchronized transport phases."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is overly complex for a simple transport mission and incorrectly uses horizontal managers for a task requiring synchronized transport phases."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is overly complex for a simple transport mission and incorrectly uses horizontal managers for a task requiring synchronized transport phases."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is overly complex for a simple transport mission and incorrectly uses horizontal managers for a task requiring synchronized coordination between the helicopter and firefighters."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is overly complex for a simple transport mission and incorrectly uses horizontal managers for a task requiring synchronized transport phases."
+      }
+    ]
+  }
+}

@@ -358,7 +358,16 @@ async def async_wildfire_alg(cfg: Config):
             if as_pre_generated or pre_generated:
                 team_generation_type += "_pre-generated"
             team_generation_type += f"_{'critic' if cfg.llms.use_structure_critic else 'no-critic'}"
+            if cfg.llms.use_structure_critic and getattr(cfg.llms, 'critic_version', 'original') != 'original':
+                team_generation_type += f"-{cfg.llms.critic_version}"  # keep tracked critic versions apart
             team_generation_type += f"_{cfg.envs.manager_type}"  # Add manager type to team_generation_type for LLM-generated graphs
+    _restructure_tag = str(getattr(cfg.envs, 'restructure', 'none')).lower()
+    if _restructure_tag != 'none':
+        team_generation_type += f"_restructure-{_restructure_tag}"  # keep these results apart from baselines
+        if _restructure_tag == 'critic':
+            team_generation_type += f"-{getattr(cfg.llms, 'critic_version', 'original')}"  # tracked critic version
+            if str(getattr(cfg.envs, 'restructure_apply', 'approved')).lower() == 'last':
+                team_generation_type += "-applylast"
     cfg.envs.team_generation_type = team_generation_type
 
     # print(f"[DEBUG] Environment config: level={cfg.envs.level}, seed={cfg.envs.seed}, max_steps={cfg.envs.max_steps}")
@@ -834,6 +843,37 @@ async def async_wildfire_alg(cfg: Config):
         else:
             return {"index": -1, "target": 0, "label": "Ongoing"}
 
+    # Run-time restructuring (off unless envs.restructure=stranded_carrier)
+    from crew_algorithms.wildfire_alg.algorithms.ORCH.restructure import MODES, StrandedCarrierRestructurer
+    restructure_mode = str(getattr(cfg.envs, "restructure", "none")).lower()
+    if restructure_mode not in MODES:
+        raise ValueError(f"envs.restructure must be one of {sorted(MODES)}, got {restructure_mode!r}")
+    restructurer = None
+    if restructure_mode in ("stranded_carrier", "balanced_carrier", "critic"):
+        def _log_restructure(t, event):
+            print(f"[RESTRUCTURE] t={t}: {event['detail']}")
+            try:
+                get_master_logger().log_event(timestep=t, agent_id="ALL", event_type="RESTRUCTURE", details=event)
+            except Exception as e:
+                print(f"Warning: could not write restructure event to master log: {e}")
+        if restructure_mode in ("stranded_carrier", "balanced_carrier"):
+            restructurer = StrandedCarrierRestructurer(agents, graph, log=_log_restructure,
+                                                       balanced=(restructure_mode == "balanced_carrier"))
+            print(f"[RESTRUCTURE] mode={restructure_mode}; teams that started with a carrier: {sorted(restructurer.started_with_carrier)}")
+        else:
+            from crew_algorithms.wildfire_alg.algorithms.ORCH.restructure import CriticRestructurer, make_llm_proposer
+            from crew_algorithms.wildfire_alg.algorithms.ORCH.utils import generate_mission_description_from_config
+            if not cfg.llms.use_structure_critic:
+                raise ValueError("envs.restructure=critic needs llms.use_structure_critic=true")
+            restructurer = CriticRestructurer(
+                agents, graph,
+                propose=make_llm_proposer(cfg, api_key, os.path.join(path, "restructure_critic_logs")),
+                mission_text=generate_mission_description_from_config(cfg),
+                log=_log_restructure,
+                apply_unapproved=(str(getattr(cfg.envs, "restructure_apply", "approved")).lower() == "last"))
+            print(f"[RESTRUCTURE] mode=critic; critic_version={getattr(cfg.llms, 'critic_version', 'original')}; "
+                  f"apply={getattr(cfg.envs, 'restructure_apply', 'approved')}")
+
     # Time Loop
     game_start_time = time.time()
     civilian_target = cfg.envs.civilian_count * cfg.envs.civilian_clusters
@@ -1009,6 +1049,9 @@ async def async_wildfire_alg(cfg: Config):
 
         for a in agents:
             a.time = t
+
+        if restructurer is not None:
+            restructurer.step(t)
 
         # Set root manager's mission on first timestep (before status phase sees it)
         if t == 0:
@@ -1321,6 +1364,13 @@ async def async_wildfire_alg(cfg: Config):
         set_session_active(False)
         print(f"Human interface mode deactivated ({collaboration_mode})")
     
+    if restructurer is not None:
+        try:
+            with open(os.path.join(path, "restructure_events.json"), "w") as _f:
+                json.dump(restructurer.events, _f, indent=2)
+        except Exception as e:
+            print(f"Warning: could not save restructure events: {e}")
+
     # Close master logger
     try:
         master_logger.close()

@@ -76,6 +76,8 @@ TEAM_CONFIGS["Rescue_Civilians_Search_Rescue_Transport"]='++envs.team_config={hu
 TEAM_CONFIGS["Full_Game"]='++envs.team_config={humans: [], managers: {16: {children: [1, 2, 3, 4, 5, 11, 14], type: "horizontal", team_name: "Team A"}, 17: {children: [6, 7, 8, 9, 10, 15], type: "horizontal", team_name: "Team B"}, 18: {children: [12, 13], type: "horizontal", team_name: "Recon Team"}, 19: {children: [16, 17, 18], type: "vertical", team_name: "Main Team"}}}'
 TEAM_CONFIGS["Scout_Fire_Drone_Lost"]='++envs.team_config={humans: [], managers: {4: {children: [1, 2, 3], type: "horizontal", team_name: "MAP_WIDE_FIRE_SEARCH_COORDINATION"}}}'
 TEAM_CONFIGS["Transport_Helicopter_Down"]='++envs.team_config={humans: [], managers: {13: {children: [1, 2, 3, 4, 5, 11], type: "horizontal", team_name: "Transport Team A"}, 14: {children: [6, 7, 8, 9, 10, 12], type: "horizontal", team_name: "Transport Team B"}, 15: {children: [13, 14], type: "horizontal", team_name: "Transport Command"}}}'
+TEAM_CONFIGS["Transport_Helicopter_Down_Early"]='++envs.team_config={humans: [], managers: {13: {children: [1, 2, 3, 4, 5, 11], type: "horizontal", team_name: "Transport Team A"}, 14: {children: [6, 7, 8, 9, 10, 12], type: "horizontal", team_name: "Transport Team B"}, 15: {children: [13, 14], type: "horizontal", team_name: "Transport Command"}}}'
+TEAM_CONFIGS["Transport_Helicopter_Down_Multi"]='++envs.team_config={humans: [], managers: {25: {children: [1, 2, 3, 4, 5, 21], type: "horizontal", team_name: "Transport Team A"}, 26: {children: [6, 7, 8, 9, 10, 22], type: "horizontal", team_name: "Transport Team B"}, 27: {children: [11, 12, 13, 14, 15, 23], type: "horizontal", team_name: "Transport Team C"}, 28: {children: [16, 17, 18, 19, 20, 24], type: "horizontal", team_name: "Transport Team D"}, 29: {children: [25, 26, 27, 28], type: "horizontal", team_name: "Transport Command"}}}'
 TEAM_CONFIGS["Rescue_Civilians_Surprise"]='++envs.team_config={humans: [], managers: {6: {children: [1, 2, 3, 4, 5], type: "vertical", team_name: "FIREBREAK CONTAINMENT TEAM"}}}'
 TEAM_CONFIGS["Suppress_Fire_Extinguish_Second_Fire"]='++envs.team_config={humans: [], managers: {9: {children: [1, 2, 3, 4, 5, 6, 7, 8], type: "vertical", team_name: "FIRE_SUPPRESSION_TEAM"}}}'
 TEAM_CONFIGS["Suppress_Fire_Contain_Water_Source"]='++envs.team_config={humans: [], managers: {6: {children: [1, 2, 3, 4, 5], type: "vertical", team_name: "FIREBREAK CONTAINMENT TEAM"}}}'
@@ -88,6 +90,16 @@ MODEL="nvidia/nemotron-3.5-super-vl-120b-a12b"
 URL="https://integrate.api.nvidia.com/v1"
 # Read credentials from the environment; leave unset for a local/unauthenticated endpoint.
 API_KEY="${ORCH_API_KEY:-${NVIDIA_API_KEY:-}}"
+# Fall back to the first key in api_keys.txt (git-ignored; one key per line, see api_keys.example.txt).
+if [[ -z "$API_KEY" && -f "$(dirname "${BASH_SOURCE[0]}")/api_keys.txt" ]]; then
+  API_KEY="$(tr -d '\r' < "$(dirname "${BASH_SOURCE[0]}")/api_keys.txt" | grep -vE '^[[:space:]]*(#|$)' | head -n1)"
+fi
+
+if [[ "$URL" == "https://integrate.api.nvidia.com/v1" && ( -z "$API_KEY" || "$API_KEY" == "EMPTY" ) ]]; then
+  echo "NVIDIA API key is missing. Put it in api_keys.txt, or set ORCH_API_KEY / NVIDIA_API_KEY in this WSL shell." >&2
+  echo "For a private key prompt and a detached run, use: bash run_ORCH_background.sh" >&2
+  exit 2
+fi
 
 export ORCH_API_KEY="$API_KEY"
 MODEL_FAMILY="custom"
@@ -127,7 +139,7 @@ run_job () {
     echo
 
 
-    CUDA_VISIBLE_DEVICES="$gpu_id" python -u -m crew_algorithms.wildfire_alg.algorithms.${algo} \
+    CUDA_VISIBLE_DEVICES="$gpu_id" "${ORCH_PYTHON:-python}" -u -m crew_algorithms.wildfire_alg.algorithms.${algo} \
       envs.level=$preset \
       envs.seed=$seed \
       envs.collaboration_mode=ai_control \

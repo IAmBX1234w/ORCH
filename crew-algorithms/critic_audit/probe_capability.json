@@ -1,0 +1,80 @@
+{
+  "flat (root + all workers)": {
+    "approved": 0,
+    "of": 5,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "The horizontal manager is incorrect because the helicopter and firefighters require synchronized, sequential coordination for transport rather than working independently."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is horizontal, but the firefighters and helicopter require synchronized transport phases, necessitating a Full Manager for the transport subteam."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is horizontal, but the firefighters and helicopter require synchronized transport phases, necessitating a Full Manager for the transport subteam."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is horizontal, but transporting firefighters requires sequential coordination between the helicopter and its passengers, necessitating a Full Manager subteam."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure uses a horizontal manager for transport, but firefighters and the helicopter require synchronized, lockstep coordination to move together, necessitating a full manager."
+      }
+    ]
+  },
+  "one team (root > Transport team)": {
+    "approved": 0,
+    "of": 5,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "The structure uses horizontal managers for transport, which requires sequential coordination, and groups all firefighters under one manager despite the helicopter's capacity limit of 5."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure uses horizontal managers for transport, which requires sequential coordination, and groups all firefighters under one manager despite the helicopter's 5-agent capacity limit."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure uses a horizontal manager for transport, but firefighters and the helicopter must move in lockstep phases, requiring a full manager instead."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is horizontal but has only one child, violating the rule against single-child managers, and the Transport Team uses horizontal coordination despite requiring sequential, lockstep transport phases."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure uses horizontal managers for transport, which requires sequential coordination, and groups all firefighters under one manager despite the helicopter's 5-agent capacity limit."
+      }
+    ]
+  },
+  "two teams (heli+half | half)": {
+    "approved": 0,
+    "of": 5,
+    "trials": [
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the root manager is horizontal while its only child, Transport Team A, requires temporal coordination for transport, and Ground Team B is unnecessary as it manages only 5 workers without a critical need for decomposition."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is incorrectly set to horizontal because the Transport Team must wait for the helicopter to complete trips before the Ground Team can be considered fully deployed, requiring temporal coordination."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is incorrectly configured as horizontal when it requires temporal coordination to sequence the helicopter transport before the ground team proceeds, and Transport Team A is incorrectly configured as horizontal when its helicopter and firefighters must work in lockstep phases."
+      },
+      {
+        "approved": false,
+        "explanation": "The root manager is incorrectly configured as horizontal when it requires temporal coordination to sequence the helicopter transport before the ground team deployment."
+      },
+      {
+        "approved": false,
+        "explanation": "The structure is not minimal because the root manager is horizontal while its direct children (Transport Team A and Ground Team B) are independent, but Transport Team A uses a horizontal manager despite its helicopter and firefighters requiring synchronized, lockstep transport phases."
+      }
+    ]
+  }
+}

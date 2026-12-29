@@ -174,6 +174,35 @@ class ClientTests(unittest.IsolatedAsyncioTestCase):
             async with AsyncOpenAI(api_key="fake", base_url="http://localhost:8000/v1") as client:
                 self.assertEqual(client._client.event_hooks["request"], [])
 
+    async def test_failover_switches_key_on_429_without_waiting(self):
+        seen = []
+
+        def handler(request):
+            key = request.headers["authorization"][7:]
+            seen.append(key)
+            if key == "nvapi-AAA":
+                return httpx.Response(429, headers={"retry-after": "30"},
+                                      json={"error": {"message": "slow down"}})
+            return httpx.Response(200, json=completion())
+
+        keys = "nvapi-AAA\nnvapi-BBB\nnvapi-CCC"
+        with patch.dict(os.environ, {"ORCH_API_KEYS": keys}):
+            async with AsyncOpenAI(api_key="nvapi-AAA", base_url="https://integrate.api.nvidia.com/v1",
+                                   http_client=httpx.AsyncClient(transport=httpx.MockTransport(handler))) as client:
+                started = time.monotonic()
+                result = await client.chat.completions.create(model="test", messages=[])
+                elapsed = time.monotonic() - started
+        self.assertEqual(result.choices[0].message.content, "ok")
+        self.assertEqual(seen, ["nvapi-AAA", "nvapi-BBB"])
+        self.assertLess(elapsed, 1.5)  # no Retry-After sleep and no pacing wait
+
+    async def test_single_key_or_foreign_key_keeps_single_budget(self):
+        for api_key, env_keys in (("nvapi-AAA", "nvapi-AAA"), ("sk-other", "nvapi-AAA\nnvapi-BBB")):
+            with patch.dict(os.environ, {"ORCH_API_KEYS": env_keys}):
+                async with AsyncOpenAI(api_key=api_key, base_url="https://integrate.api.nvidia.com/v1") as client:
+                    owner = client._client.event_hooks["request"][0].__self__
+                    self.assertIsInstance(owner, RequestBudget)
+
     async def test_all_orch_clients_use_limiter(self):
         root = Path(__file__).resolve().parents[1] / "crew_algorithms/wildfire_alg/algorithms/ORCH"
         for file in root.glob("*.py"):

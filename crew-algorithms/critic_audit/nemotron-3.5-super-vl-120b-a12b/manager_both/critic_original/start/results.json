@@ -1,0 +1,1816 @@
+[
+  {
+    "level": "Cut_Trees_Sparse_small",
+    "worker_counts": {
+      "firefighter": 3,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 2.9,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Cut_Trees_Sparse_small",
+    "worker_counts": {
+      "firefighter": 3,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 3.5,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Cut_Trees_Sparse_small",
+    "worker_counts": {
+      "firefighter": 3,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 3.4,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Cut_Trees_Sparse_large",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 3.7,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Cut_Trees_Sparse_large",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 4.7,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Cut_Trees_Sparse_large",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 2,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary sub-managers for a task where all agents can work independently under a single root manager.",
+    "seconds": 8.3,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Cut_Trees_Lines_small",
+    "worker_counts": {
+      "firefighter": 2,
+      "bulldozer": 1,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure violates minimality by using managers for single-agent sub-teams and fails the rule of thumb by adding unnecessary complexity for a simple parallel task.",
+    "seconds": 17.6,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Cut_Trees_Lines_small",
+    "worker_counts": {
+      "firefighter": 2,
+      "bulldozer": 1,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary managers and violates the rule of thumb by creating single-agent sub-teams for independent tasks.",
+    "seconds": 21.2,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Cut_Trees_Lines_small",
+    "worker_counts": {
+      "firefighter": 2,
+      "bulldozer": 1,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary managers and violates the rule of thumb by creating sub-teams for independent agents that do not require synchronized coordination.",
+    "seconds": 17.8,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Cut_Trees_Lines_large",
+    "worker_counts": {
+      "firefighter": 4,
+      "bulldozer": 3,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure violates the rule of thumb by introducing unnecessary sub-managers for only 7 total agents, which the root manager could coordinate directly.",
+    "seconds": 23.9,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Cut_Trees_Lines_large",
+    "worker_counts": {
+      "firefighter": 4,
+      "bulldozer": 3,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure violates the minimal manager rule by introducing unnecessary sub-managers for agent types that can be coordinated directly by the root manager.",
+    "seconds": 22.7,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Cut_Trees_Lines_large",
+    "worker_counts": {
+      "firefighter": 4,
+      "bulldozer": 3,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure violates minimality by using five unnecessary sub-managers, each overseeing only a single worker or pair, which contradicts the rule of thumb to avoid complexity without critical need.",
+    "seconds": 22.1,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Scout_Fire_small",
+    "worker_counts": {
+      "firefighter": 0,
+      "bulldozer": 0,
+      "drone": 3,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 3,
+    "first_rejection_reason": "The structure is minimal and correctly uses a horizontal manager for independent scouting, but it fails to account for the mission's requirement that two agents must converge on the fire for confirmation, which creates a dependency not supported by a purely horizontal structure.",
+    "seconds": 9.8,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Scout_Fire_small",
+    "worker_counts": {
+      "firefighter": 0,
+      "bulldozer": 0,
+      "drone": 3,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is minimal and correctly uses a horizontal manager for independent parallel scouting, but it violates the rule of thumb by adding an unnecessary root manager layer when only three workers exist.",
+    "seconds": 20.5,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Scout_Fire_small",
+    "worker_counts": {
+      "firefighter": 0,
+      "bulldozer": 0,
+      "drone": 3,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is not minimal because the three identical drones are listed as separate workers instead of being grouped into a single count of 3.",
+    "seconds": 19.5,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Scout_Fire_large",
+    "worker_counts": {
+      "firefighter": 0,
+      "bulldozer": 0,
+      "drone": 5,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 2.8,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Scout_Fire_large",
+    "worker_counts": {
+      "firefighter": 0,
+      "bulldozer": 0,
+      "drone": 5,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 3.3,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Scout_Fire_large",
+    "worker_counts": {
+      "firefighter": 0,
+      "bulldozer": 0,
+      "drone": 5,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is minimal and correctly uses a horizontal manager for independent scouting, but it violates the rule against managers with only one worker by wrapping all 5 drones in a single child entry instead of grouping them as count: 5.",
+    "seconds": 20.4,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Transport_Firefighters_small",
+    "worker_counts": {
+      "firefighter": 6,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary Horizontal Managers for single-agent groups and a redundant root Full Manager.",
+    "seconds": 21.9,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Transport_Firefighters_small",
+    "worker_counts": {
+      "firefighter": 6,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered; a single root manager can coordinate the helicopter's two trips and the firefighters without needing a sub-manager for the transport team.",
+    "seconds": 18.8,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Transport_Firefighters_small",
+    "worker_counts": {
+      "firefighter": 6,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered; the root manager and sub-team manager are unnecessary because the helicopter can simply execute sequential trips independently without requiring lockstep coordination between the firefighters and the helicopter manager.",
+    "seconds": 20.9,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Transport_Firefighters_large",
+    "worker_counts": {
+      "firefighter": 12,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is unnecessarily complex because the root manager can directly manage the two helicopters horizontally, and each helicopter can manage its firefighters without requiring an intermediate full manager layer.",
+    "seconds": 24.6,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Transport_Firefighters_large",
+    "worker_counts": {
+      "firefighter": 12,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is not minimal because the root manager is unnecessary; the two helicopter transport teams are independent and can be coordinated directly by a single horizontal root without an intermediate layer, or the root itself should simply be the horizontal manager.",
+    "seconds": 22.1,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Transport_Firefighters_large",
+    "worker_counts": {
+      "firefighter": 12,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered; a single root manager with two helicopters and twelve firefighters is sufficient since the helicopters can operate independently.",
+    "seconds": 20.3,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Rescue_Civilians_Known_Location_small",
+    "worker_counts": {
+      "firefighter": 3,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 3,
+    "first_rejection_reason": "The structure violates the rule of thumb by using a root manager with only three independent workers when a single horizontal manager grouping all firefighters as count:3 is the minimal valid structure.",
+    "seconds": 10.0,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Rescue_Civilians_Known_Location_small",
+    "worker_counts": {
+      "firefighter": 3,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 7.3,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Rescue_Civilians_Known_Location_small",
+    "worker_counts": {
+      "firefighter": 3,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is minimal and correctly uses a horizontal manager for independent workers, but it violates the rule against managers with only one worker by having a root manager with a single child team.",
+    "seconds": 18.2,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Rescue_Civilians_Known_Location_large",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure violates the rule of thumb by introducing unnecessary subteam managers for independent rescue groups that could be managed directly by the root.",
+    "seconds": 23.0,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Rescue_Civilians_Known_Location_large",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 4,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary sub-managers for each rescue group, violating the rule of thumb to start with the simplest team possible.",
+    "seconds": 21.9,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Rescue_Civilians_Known_Location_large",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 3,
+    "first_rejection_reason": "The structure violates the rule of thumb by introducing unnecessary sub-managers for independent teams and includes a manager with only one worker.",
+    "seconds": 15.1,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Suppress_Fire_Contain",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 2,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 4,
+    "first_rejection_reason": "The structure is unnecessarily complex because all agents share a single objective and location, making sub-teams redundant under the rule of thumb.",
+    "seconds": 16.9,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Suppress_Fire_Contain",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 2,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 4,
+    "first_rejection_reason": "The structure is overly complex with unnecessary sub-managers for only two agent types, violating the rule of thumb to start with the simplest team possible.",
+    "seconds": 16.3,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Suppress_Fire_Contain",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 2,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is unnecessarily complex because the root manager can directly manage all 7 independent workers without intermediate subteams.",
+    "seconds": 22.1,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Suppress_Fire_Extinguish",
+    "worker_counts": {
+      "firefighter": 8,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is overly complex for a known-location task; a single horizontal team of 8 firefighters is sufficient since no inter-agent synchronization is required.",
+    "seconds": 16.7,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Suppress_Fire_Extinguish",
+    "worker_counts": {
+      "firefighter": 8,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 3.6,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Suppress_Fire_Extinguish",
+    "worker_counts": {
+      "firefighter": 8,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is minimal and correctly uses a horizontal manager for parallel tasks, but it violates the rule of thumb by grouping all 8 firefighters under one manager instead of scaling into subteams for better coordination.",
+    "seconds": 20.1,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Rescue_Civilians_Search_and_Rescue",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 2,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary managers; the root manager can directly coordinate the two independent sub-teams without an intermediate layer.",
+    "seconds": 27.1,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Rescue_Civilians_Search_and_Rescue",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 2,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is overly complex and violates the rule of thumb by introducing unnecessary subteams and a Full Manager for agents that can operate independently.",
+    "seconds": 21.0,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Rescue_Civilians_Search_and_Rescue",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 2,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is not minimal because the root manager has only two children, and the Full Manager for the firefighters is unnecessary since they do not need to work in lockstep.",
+    "seconds": 18.7,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Suppress_Fire_Locate_and_Suppress",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 1,
+      "drone": 2,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure violates the rule of thumb by introducing unnecessary subteams and a manager with only one worker, as the mission's tasks are independent and do not require synchronized phases.",
+    "seconds": 25.8,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Suppress_Fire_Locate_and_Suppress",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 1,
+      "drone": 2,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered; the root manager and GROUND_SUPPRESSION_TEAM are unnecessary because the agents do not require lockstep synchronization and can operate independently under a single horizontal root.",
+    "seconds": 36.5,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Suppress_Fire_Locate_and_Suppress",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 1,
+      "drone": 2,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is unnecessarily complex because the root manager's direct children operate independently, making the intermediate subteam managers redundant.",
+    "seconds": 27.0,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Suppress_Fire_Locate_Deploy_Suppress",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 2,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is overly complex and violates the rule of thumb by introducing unnecessary subteams and a full manager where independent agents could suffice.",
+    "seconds": 24.8,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Suppress_Fire_Locate_Deploy_Suppress",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 2,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is not minimal because the Recon Team manager is unnecessary for only two independent drones, and the Fire Suppression Team incorrectly uses a full manager for agents that do not require lockstep coordination.",
+    "seconds": 20.5,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Suppress_Fire_Locate_Deploy_Suppress",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 2,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is not minimal because the root manager is unnecessary, as its two subteams operate independently and do not require a coordinating parent.",
+    "seconds": 23.3,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Rescue_Civilians_Search_Rescue_Transport",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 2,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary management layers and incorrect manager types for agents that can operate independently.",
+    "seconds": 28.7,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Rescue_Civilians_Search_Rescue_Transport",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 2,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary subteams and misapplied coordination types for a mission with independent, parallel tasks.",
+    "seconds": 22.7,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Rescue_Civilians_Search_Rescue_Transport",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 2,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary subteam managers for only two agents each, violating the minimal structure and rule of thumb.",
+    "seconds": 20.5,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Full_Game",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 1,
+      "drone": 2,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary managers and violates the rule of thumb by creating subteams for agents that can operate independently.",
+    "seconds": 22.8,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Full_Game",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 1,
+      "drone": 2,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary managers, including a single-agent team and a full manager for agents that do not require sequential coordination.",
+    "seconds": 26.8,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Full_Game",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 1,
+      "drone": 2,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The proposed team structure is rejected due to invalid agent counts. The mission specifies 2 helicopters are available, but the structure only assigns 1 helicopter to the FIRE_SUPPRESSION_RESCUE_TEAM, leaving 1 helicopter unassigned. All available agents must be allocated to a team.",
+    "seconds": 29.3,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Scale_Level_Complex",
+    "worker_counts": {
+      "firefighter": 25,
+      "bulldozer": 5,
+      "drone": 10,
+      "helicopter": 10
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary full managers for tasks that can be handled by independent workers or a simpler horizontal layout.",
+    "seconds": 25.7,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Scale_Level_Complex",
+    "worker_counts": {
+      "firefighter": 25,
+      "bulldozer": 5,
+      "drone": 10,
+      "helicopter": 10
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary managers and incorrect manager types for independent worker groups.",
+    "seconds": 22.2,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Scale_Level_Complex",
+    "worker_counts": {
+      "firefighter": 25,
+      "bulldozer": 5,
+      "drone": 10,
+      "helicopter": 10
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is overly complex and violates the rule of thumb by introducing unnecessary subteams and full management for agents that can operate independently.",
+    "seconds": 26.3,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Scale_Level_Simple",
+    "worker_counts": {
+      "firefighter": 50,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 2,
+    "first_rejection_reason": "The structure introduces unnecessary sub-teams when a single horizontal root manager can coordinate all 50 independent firefighters.",
+    "seconds": 8.5,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Scale_Level_Simple",
+    "worker_counts": {
+      "firefighter": 50,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 3,
+    "first_rejection_reason": "The structure is not minimal because the root manager has only two direct children, which does not justify the added complexity of subteams.",
+    "seconds": 11.9,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Scale_Level_Simple",
+    "worker_counts": {
+      "firefighter": 50,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 2,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary intermediate managers for a task that requires no coordination between workers.",
+    "seconds": 11.8,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "DARPA_500",
+    "worker_counts": {
+      "firefighter": 500,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 3.7,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "DARPA_500",
+    "worker_counts": {
+      "firefighter": 500,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 3.1,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "DARPA_500",
+    "worker_counts": {
+      "firefighter": 500,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is valid but inefficient because a single horizontal manager cannot effectively coordinate 500 independent workers, violating the scaling decomposition rule of thumb.",
+    "seconds": 32.1,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "DARPA_stress",
+    "worker_counts": {
+      "firefighter": 5000,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 5.5,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "DARPA_stress",
+    "worker_counts": {
+      "firefighter": 5000,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 3,
+    "first_rejection_reason": "The structure is minimal and correctly uses a horizontal manager for independent workers, but it violates the rule of thumb by assigning all 5000 agents to a single team, which exceeds reasonable coordination scaling for one manager.",
+    "seconds": 11.3,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "DARPA_stress",
+    "worker_counts": {
+      "firefighter": 5000,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 5.2,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "DARPA_stress_2",
+    "worker_counts": {
+      "firefighter": 100000,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 2,
+    "first_rejection_reason": "The structure is not minimal because it uses a root manager to coordinate 100,000 independent workers, which violates the rule of thumb to start with the simplest team possible and only add managers when there is a critical need for synchronization or scaling decomposition.",
+    "seconds": 6.2,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "DARPA_stress_2",
+    "worker_counts": {
+      "firefighter": 100000,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure violates the rule of thumb by using a manager for 100,000 independent workers without subteam decomposition for scaling.",
+    "seconds": 23.1,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "DARPA_stress_2",
+    "worker_counts": {
+      "firefighter": 100000,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is unnecessarily complex because 100,000 independent firefighters exceed the scaling capacity of a single root manager, requiring subteams for effective coordination.",
+    "seconds": 72.1,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Scout_Fire_Drone_Lost",
+    "worker_counts": {
+      "firefighter": 0,
+      "bulldozer": 0,
+      "drone": 3,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is minimal and correctly uses a horizontal manager for independent scouting, but it fails to account for the mission's requirement that two agents must converge on the fire for confirmation, which creates a dependency between the drones.",
+    "seconds": 20.8,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Scout_Fire_Drone_Lost",
+    "worker_counts": {
+      "firefighter": 0,
+      "bulldozer": 0,
+      "drone": 3,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 3,
+    "first_rejection_reason": "The structure is valid but violates the grouping rule by listing each drone as a separate worker entry instead of using a single count of 3.",
+    "seconds": 9.4,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Scout_Fire_Drone_Lost",
+    "worker_counts": {
+      "firefighter": 0,
+      "bulldozer": 0,
+      "drone": 3,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is minimal and correctly uses a horizontal manager for independent scouting, but it violates the rule of thumb by adding an unnecessary root manager layer when a single horizontal team of 3 drones is sufficient.",
+    "seconds": 24.0,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Transport_Helicopter_Down",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is unnecessarily complex because the two transport teams operate independently and do not require internal lockstep coordination between the helicopter and firefighters.",
+    "seconds": 19.9,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Transport_Helicopter_Down",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered; the root manager is unnecessary because the two helicopter units operate independently and do not need to synchronize with each other.",
+    "seconds": 46.4,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Transport_Helicopter_Down",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary management layers for a simple transport mission.",
+    "seconds": 21.4,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered; the root manager can directly manage the helicopters and firefighters horizontally since they perform independent tasks.",
+    "seconds": 17.0,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered; a single root manager can coordinate both helicopters directly without intermediate sub-managers.",
+    "seconds": 23.8,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Transport_Helicopter_Down_Early",
+    "worker_counts": {
+      "firefighter": 10,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 2
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary management layers for a simple transport task.",
+    "seconds": 23.8,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Rescue_Civilians_Surprise",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is overly complex for a mission with only 5 agents and independent locations, violating the rule of thumb by introducing unnecessary sub-teams instead of starting with the simplest root manager.",
+    "seconds": 21.8,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Rescue_Civilians_Surprise",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 2,
+    "first_rejection_reason": "The structure is unnecessarily complex because the root manager has only two direct children, which does not meet the scaling threshold required for subteams.",
+    "seconds": 13.2,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Rescue_Civilians_Surprise",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 4,
+    "first_rejection_reason": "The structure violates the minimalism rule by using unnecessary Full Managers for independent teams and includes a reserve agent not required by the mission.",
+    "seconds": 18.1,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Suppress_Fire_Extinguish_Second_Fire",
+    "worker_counts": {
+      "firefighter": 8,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 4.5,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Suppress_Fire_Extinguish_Second_Fire",
+    "worker_counts": {
+      "firefighter": 8,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 4.2,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Suppress_Fire_Extinguish_Second_Fire",
+    "worker_counts": {
+      "firefighter": 8,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 3,
+    "first_rejection_reason": "The structure is minimal and correctly uses a horizontal manager for independent workers, but it violates the rule of thumb by grouping all 8 firefighters under one manager when smaller subteams would be more scalable.",
+    "seconds": 10.2,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Suppress_Fire_Contain_Water_Source",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      true
+    ],
+    "approved": true,
+    "attempts": 2,
+    "first_rejection_reason": "The structure is minimal and correctly uses a horizontal manager for independent workers, but it violates the rule against managers with only one child by having a root manager with a single worker group.",
+    "seconds": 6.6,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Suppress_Fire_Contain_Water_Source",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      true
+    ],
+    "approved": true,
+    "attempts": 1,
+    "first_rejection_reason": null,
+    "seconds": 3.8,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Suppress_Fire_Contain_Water_Source",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 0,
+      "helicopter": 0
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is minimal and correctly uses a horizontal manager for independent workers, but it violates the rule against managers with only one worker by having a root manager with a single child subteam.",
+    "seconds": 27.3,
+    "error": null,
+    "trial": 3
+  },
+  {
+    "level": "Suppress_Fire_Extinguish_Rapid_Growth",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 1,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary management layers for a mission with a known location and independent agents.",
+    "seconds": 31.8,
+    "error": null,
+    "trial": 1
+  },
+  {
+    "level": "Suppress_Fire_Extinguish_Rapid_Growth",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 1,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary management layers for a mission with a known fire location and independent agents.",
+    "seconds": 20.1,
+    "error": null,
+    "trial": 2
+  },
+  {
+    "level": "Suppress_Fire_Extinguish_Rapid_Growth",
+    "worker_counts": {
+      "firefighter": 5,
+      "bulldozer": 0,
+      "drone": 1,
+      "helicopter": 1
+    },
+    "verdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "approved": false,
+    "attempts": 5,
+    "first_rejection_reason": "The structure is over-engineered with unnecessary management layers and misapplied coordination types for a mission with a known target location.",
+    "seconds": 19.4,
+    "error": null,
+    "trial": 3
+  }
+]
